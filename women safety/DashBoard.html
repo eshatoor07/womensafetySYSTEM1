@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Women Safety System</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="allert.html">SOS</a>
+<a href="contacts.html">Contacts</a>
+<a href="login.html">Logout</a>
+
+</div>
+
+<!-- Main Container -->
+
+<div class="container">
+
+    <!-- Welcome Card -->
+
+    <div class="card">
+
+        <h2>Welcome User 👋</h2>
+
+        <p>
+            Welcome to Women Safety & Emergency Alert System.
+            This dashboard allows users to quickly send SOS alerts,
+            view emergency contacts, and share live location.
+        </p>
+
+    </div>
+
+    <!-- SOS Card -->
+
+    <div class="card">
+
+        <h2>Emergency SOS</h2>
+
+        <p>
+            Press the button below during emergency situations.
+        </p>
+
+       <button class="button sos" onclick="activateSOS()">
+    🚨 SEND SOS ALERT
+</button>
+
+        <p id="status" style="margin-top:15px; font-weight:bold;"></p>
+
+    </div>
+
+    <!-- Contacts Card -->
+
+    <div class="card">
+
+        <h2>Emergency Contacts</h2>
+
+        <ul>
+            <li>Police — 15</li>
+            <li>Rescue — 1122</li>
+            <li>Women Helpline — 1043</li>
+            <li>Family Contact — +92XXXXXXXXXX</li>
+        </ul>
+
+    </div>
+
+    <!-- LOCATION CARD -->
+    <div class="card">
+
+      <h2>📍 Live Location</h2>
+
+      <button class="button" onclick="getLocation()">
+        Share My Location
+       </button>
+
+      <p id="location"></p>
+
+      <a id="mapLink" target="_blank"></a>
+
+     </div>
+     <button onclick="logoutUser()" class="logout-btn">
+    Logout
+</button>
+
+</div>
+
+<!-- JavaScript -->
+
+<script>
+
+function getLocation(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(function(position){
+
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            document.getElementById("location").innerHTML =
+            "Latitude: " + lat +
+            "<br>Longitude: " + lon;
+
+            let mapURL =
+            "https://www.google.com/maps?q=" + lat + "," + lon;
+
+            document.getElementById("mapLink").href = mapURL;
+
+            document.getElementById("mapLink").innerHTML =
+            "🌍 Open in Google Maps";
+
+        });
+
+    } 
+    
+    else{
+        alert("Geolocation not supported");
+    }
+}
+
+   
+
+</script>
+<script>
+
+function activateSOS(){
+
+    // Popup alert
+    alert("🚨 EMERGENCY ALERT SENT!");
+
+    // Screen flash
+    document.getElementById("flashScreen")
+    .classList.add("flash");
+
+    // Siren sound
+    let sound = new Audio(
+    "https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"
+    );
+
+    sound.play();
+
+    // Remove flash class after animation
+    setTimeout(function(){
+
+        document.getElementById("flashScreen")
+        .classList.remove("flash");
+
+    }, 2000);
+}
+
+</script>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDOXYXtRqsyk5ruKd8wB4LIaHdMB_IfXfo",
+    authDomain: "womensafetysystem-ab1bd.firebaseapp.com",
+    projectId: "womensafetysystem-ab1bd",
+    storageBucket: "womensafetysystem-ab1bd.firebasestorage.app",
+    messagingSenderId: "108883238630",
+    appId: "1:108883238630:web:48bcff8c29174ca5436527"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.logoutUser = function(){
+
+    signOut(auth)
+
+    .then(()=>{
+
+        alert("Logged Out Successfully");
+
+        window.location.href = "login.html";
+
+    })
+
+    .catch((error)=>{
+
+        alert(error.message);
+
+    });
+
+}
+
+</script>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDOXYXtRqsyk5ruKd8wB4LIaHdMB_IfXfo",
+    authDomain: "womensafetysystem-ab1bd.firebaseapp.com",
+    projectId: "womensafetysystem-ab1bd",
+    storageBucket: "womensafetysystem-ab1bd.firebasestorage.app",
+    messagingSenderId: "108883238630",
+    appId: "1:108883238630:web:48bcff8c29174ca5436527"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+onAuthStateChanged(auth, async(user) => {
+
+    if(user){
+
+        let userEmail = user.email;
+
+        let users = await getDocs(collection(db,"users"));
+
+        users.forEach((doc)=>{
+
+            let data = doc.data();
+
+            if(data.email === userEmail){
+
+                document.getElementById("welcomeUser").innerHTML =
+                "Welcome, " + data.name;
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

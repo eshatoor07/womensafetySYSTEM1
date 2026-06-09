@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | Women Safety System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signup.css">
+    <body>
+        
+        <div class="signup-box">
+            <h2>User Registration</h2>
+    
+        
+            <form>
+                
+                <form>
+
+                    <label>Full Name</label><br>
+
+                  <input 
+                  type="text"
+                  id="name"
+                 placeholder="Enter full name"
+                  class="input-field"
+
+                  oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')"
+
+                  required>
+
+                 <br><br>
+
+
+                  <label>Email Address</label><br>
+                  <input 
+                  type="email"
+                 id="email"
+                  placeholder="Enter email"
+                  required><br><br>
+                 <input 
+                  type="text"
+                  id="phone"
+                 placeholder="Enter phone number"
+                 class="input-field"
+                 maxlength="11"
+                  inputmode="numeric"
+                   oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                  required><br><br>
+
+
+                  <label>Password</label><br>
+                  <input 
+                  type="password"
+                   id="password"
+                  placeholder="Create password"
+                  required><br><br>
+
+
+                 <label>Confirm Password</label><br>
+                  <input 
+type="password"
+id="confirmPassword"
+                  placeholder="Confirm password"
+                  required><br><br>
+                   <button type="button" onclick="registerUser()">
+                    Sign Up
+                  </button>
+                    
+                    </form>
+            </form>
+        
+            <div class="link">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
+            
+        </div>
+       <script type="module">
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+
+getAuth,
+createUserWithEmailAndPassword
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyDOXYXtRqsyk5ruKd8wB4LIaHdMB_IfXfo",
+
+authDomain: "womensafetysystem-ab1bd.firebaseapp.com",
+
+projectId: "womensafetysystem-ab1bd",
+
+storageBucket: "womensafetysystem-ab1bd.firebasestorage.app",
+
+messagingSenderId: "108883238630",
+
+appId: "1:108883238630:web:48bcff8c29174ca5436527",
+
+measurementId: "G-6WBY5RP90R"
+
+};
+
+
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+
+
+// REGISTER FUNCTION
+window.registerUser = function(){
+
+let email =
+document.getElementById("email").value;
+
+let password =
+document.getElementById("password").value;
+
+let confirmPassword =
+document.getElementById("confirmPassword").value;
+
+
+
+if(password !== confirmPassword){
+
+alert("Passwords do not match");
+
+return;
+
+}
+
+
+
+createUserWithEmailAndPassword(auth,email,password)
+
+.then((userCredential)=>{
+
+alert("Account Created Successfully!");
+
+window.location.href="login.html";
+
+})
+
+.catch((error)=>{
+
+alert(error.message);
+
+});
+
+}
+
+</script>
+        
+    </body>
+ </html>

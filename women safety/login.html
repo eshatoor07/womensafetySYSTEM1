@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Women Safety System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <a href="signup.html"></a>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    
+    <div style="
+    background:white;
+    width:90%;
+    max-width:420px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:10px;
+">
+
+<div class="login-box">
+    <h2 id="WelcomeUser">Welcome User</h2>
+
+    <form action="DashBoard.html" method="get">
+        <label>Email</label><br>
+        <input type="email" id="loginEmail" placeholder="Enter your email" required><br>
+
+        <label>Password</label><br>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required><br>
+        
+        <button type="button" onclick="loginUser()">
+          Login
+        </button>
+        <p>
+            <a href="#" onclick="resetPassword()">
+                Forgot Password?
+            </a>
+        </p>
+    </form>
+
+    <div class="link">
+        <p>Don't have an account? <a href="#">Sign Up</a></p>
+    </div>
+</div>
+<script type="module">
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+
+getAuth,
+signInWithEmailAndPassword,
+sendPasswordResetEmail
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyDOXYXtRqsyk5ruKd8wB4LIaHdMB_IfXfo",
+
+authDomain: "womensafetysystem-ab1bd.firebaseapp.com",
+
+projectId: "womensafetysystem-ab1bd",
+
+storageBucket: "womensafetysystem-ab1bd.firebasestorage.app",
+
+messagingSenderId: "108883238630",
+
+appId: "1:108883238630:web:48bcff8c29174ca5436527",
+
+measurementId: "G-6WBY5RP90R"
+
+};
+
+
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+
+
+// LOGIN FUNCTION
+window.loginUser = function(){
+
+let email =
+document.getElementById("loginEmail").value;
+
+let password =
+document.getElementById("loginPassword").value;
+
+
+
+signInWithEmailAndPassword(auth,email,password)
+
+.then((userCredential)=>{
+
+alert("Login Successful!");
+
+window.location.href="dashboard.html";
+
+})
+
+.catch((error)=>{
+
+alert("Invalid Email or Password");
+
+});
+
+}
+window.resetPassword = function(){
+
+    let email =
+    document.getElementById("loginEmail").value;
+
+    if(email === ""){
+
+        alert("Please enter your email first");
+
+        return;
+    }
+
+    sendPasswordResetEmail(auth, email)
+
+    .then(()=>{
+
+        alert("Password reset email sent successfully!");
+
+    })
+
+    .catch((error)=>{
+
+        alert(error.message);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

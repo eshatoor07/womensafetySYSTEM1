@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="flashScreen"></div>
+    <Div class="navbar">
+        <a href="DashBoard.html">DashBoard</a>
+        <a href="SOS.html">SOS</a>
+        <a href="contacts.html">Contacts</a>
+    </Div>
+    
+<div class="container">
+    <div class="card">
+        <h2>Emergency allert</h2>
+        <p>Press the button below to send an emergency alert. Your current location will be shared automatically.</p>
+       <<button class="button sos" onclick="activateSOS()">
+       🚨 SEND SOS ALERT
+       </button>
+
+    </div>
+
+
+</div>
+
+<!-- Display status -->
+
+<script>
+function sendAlert() {
+    const status = document.getElementById("alertStatus");
+    const locationDisplay = document.getElementById("locationDisplay");
+
+    status.innerHTML = "Processing alert... ⏳";
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                // Display alert confirmation
+                status.innerHTML = "✅ Emergency alert sent successfully!";
+
+                // Display location coordinates + Google Maps link
+                locationDisplay.innerHTML = `Latitude: ${lat} <br> Longitude: ${lon} <br>
+                <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank">View on Map</a>`;
+
+                // TODO: In real system, send alert to server / contacts
+            },
+            function(error) {
+                status.innerHTML = "❌ Unable to get your location.";
+            }
+        );
+    } else {
+        status.innerHTML = "❌ Geolocation is not supported by this browser.";
+    }
+}
+</script>
+<script>
+
+function activateSOS(){
+
+    // Popup alert
+    alert("🚨 EMERGENCY ALERT SENT!");
+
+    // Screen flash
+    document.getElementById("flashScreen")
+    .classList.add("flash");
+
+    // Siren sound
+    let sound = new Audio("siren.mp3");
+
+sound.play();
+
+// Stop after 5 seconds
+    setTimeout(function(){
+
+    sound.pause();
+
+    sound.currentTime = 0;
+
+   }, 5000);
+
+    // Remove flash class after animation
+    setTimeout(function(){
+
+        document.getElementById("flashScreen")
+        .classList.remove("flash");
+
+    }, 2000);
+}
+
+</script>
+
+</div>
+</body>
+</html>

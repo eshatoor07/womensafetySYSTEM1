@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacts & Location | Women Safety System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="DashBoard.html">DashBoard</a>
+        <a href="SOS.html">SOS</a>
+        <a href="contacts.html">Contacts</a>
+    </div>
+   
+<div class="container">
+<divc
+ class="card">
+ <h2 >Emergency Contacts & Your Location</h2>
+
+<!-- Emergency Contacts -->
+<h3>Emergency Contacts</h3>
+<ul style="line-height:1.8;">
+    <li>Police: 15</li>
+    <li>Rescue Services: 1122</li>
+    <li>Family Contact: +92XXXXXXXXXX</li>
+    <li>Friends Contact: +92XXXXXXXXXX</li>
+</ul>
+</div>
+
+<!-- Location Section -->
+ <!-- LOCATION CARD -->
+<div class="card">
+
+    <h2>📍 Live Location</h2>
+
+    <button class="button" onclick="getLocation()">
+        Share My Location
+    </button>
+
+    <p id="location"></p>
+
+    <a id="mapLink" target="_blank"></a>
+
+</div>
+
+
+
+<!-- Location Display -->
+<p id="locationDisplay" style="margin-top:15px; font-weight:bold;"></p>
+
+</div>
+
+<script>
+    function getLocation(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(function(position){
+
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            document.getElementById("location").innerHTML =
+            "Latitude: " + lat +
+            "<br>Longitude: " + lon;
+
+            let mapURL =
+            "https://www.google.com/maps?q=" + lat + "," + lon;
+
+            document.getElementById("mapLink").href = mapURL;
+
+            document.getElementById("mapLink").innerHTML =
+            "🌍 Open in Google Maps";
+
+        });
+
+    } 
+    
+    else{
+        alert("Geolocation not supported");
+    }
+}
+</script>
+
+</body>
+</html>

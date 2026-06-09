@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety & Emergency Alert System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="#emergency">Emergency</a>
+    <a href="#register">Register</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+    <!-- HERO SECTION -->
+    <div class="card">
+        <h1>Women Safety & Emergency Alert System</h1>
+        <p>Your Safety, Our Priority</p>
+    </div>
+
+    <!-- EMERGENCY -->
+    <div class="card" id="emergency">
+        <h2>Emergency Alert</h2>
+        <p>In case of danger, press the SOS button.</p>
+
+        <button class="button sos" onclick="sendSOS()">
+            🚨 Send SOS Alert
+        </button>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="card" id="register">
+        <h2>User Registration</h2>
+
+        <input type="text" id="name" placeholder="Enter Full Name"><br><br>
+        <input type="text" id="phone" placeholder="Enter Phone Number"><br><br>
+        <input type="text" id="contact" placeholder="Emergency Contact"><br><br>
+
+        <button class="button" onclick="registerUser()">
+            Register
+        </button>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card" id="contact">
+        <h2>Contact & Support</h2>
+        <p>Email: support@womensafety.com</p>
+        <p>Helpline: 15 / 1122</p>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="text-align:center; padding:10px; background:#d63384; color:white;">
+    <p>Final Year Project | Women Safety System</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+function sendSOS() {
+    alert("🚨 SOS Alert Sent Successfully!");
+}
+
+function registerUser() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var contact = document.getElementById("contact").value;
+
+    if(name === "" || phone === "" || contact === "") {
+        alert("Please fill all fields");
+    } else {
+        alert("User Registered Successfully!");
+    }
+}
+</script>
+
+</body>
+</html>
